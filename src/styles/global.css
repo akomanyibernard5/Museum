@@ -434,11 +434,6 @@ kbd {
 .palette-chip.is-active {
   border-color: var(--gold-bright);
 }
-.studio-tab {
-  position: absolute;
-  right: var(--gap);
-  top: calc(var(--nav-h) + 8px);
-}
 
 /* ------------------------------------------------------------------ */
 /* Chopin · piano                                                       */
