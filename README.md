@@ -55,6 +55,7 @@ You are a visitor walking through the museum: a realistic human with motion-capt
 - *Light that follows your clock (the hall's fourth dimension)*: daylight through the oculus and skylights follows the visitor's local time, from dawn to midday, golden hour, dusk and a candlelit night, with a visible shaft of sunlight (`state/daylight.ts`). Settings → *Time of day* can fix a moment instead.
 - *Spatial 3D audio*: recordings play from the piano or the gramophone through an HRTF Web Audio panner; the listener follows the camera every frame (`utils/spatialAudio.ts`).
 - *Minimap*: a live plan of the hall with the fifteen doorways and you. It works like a touch pad: move the mouse over it and the visitor walks there; move off it and they stop (`components/Minimap.tsx`).
+- *Other visitors*: people exploring alongside you, with speech bubbles of what they say. They look at the art and at each other, point, gesture and stroll between doorways, and you walk round them (`scenes/Crowd.tsx`, `data/crowd.ts`). Settings → *Other visitors* hides them.
 - *Photo mode*: press **P** or the camera button to save a PNG of your view (`utils/photo.ts`).
 - *Chandeliers*: brass candle chandeliers with crystal drops (instanced), flickering and swaying, brighter at night.
 

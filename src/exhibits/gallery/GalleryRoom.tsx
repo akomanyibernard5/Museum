@@ -12,6 +12,8 @@ import { Surface, useSurface } from '../../scenes/surfaces';
 import { HungWork } from '../../scenes/WallGallery';
 import { galleryStore, openStation } from '../../state/gallery';
 import { setSoundSource } from '../../utils/spatialAudio';
+import Crowd from '../../scenes/Crowd';
+import { galleryCrowd } from '../../data/crowd';
 import { useStore } from '../../utils/store';
 import type { RoomProps } from '../registry';
 
@@ -112,6 +114,12 @@ export default function GalleryRoom({ id, onReady, onExit }: RoomProps & { id: A
   const exitRef = useRef(onExit);
   exitRef.current = onExit;
   const placed = useMemo(() => layout(g), [g]);
+  // Other visitors: two friends at the main work, one at the first work on the left wall.
+  const people = useMemo(() => {
+    const feature = g.works.length ? placed[0] : null;
+    const side = placed.find((p, i) => i > 0 && p.facing === Math.PI / 2) ?? null;
+    return galleryCrowd(id, feature ? feature.at : null, side);
+  }, [placed, g, id]);
   const world = useMemo(() => galleryWorld(g, placed, () => exitRef.current()), [g, placed]);
   const t = g.theme;
   const b = t.brightness;
@@ -137,6 +145,7 @@ export default function GalleryRoom({ id, onReady, onExit }: RoomProps & { id: A
       {g.records?.length ? <Gramophone /> : g.readings?.length ? <ReadingDesk /> : <Bench />}
 
       <Explorer world={world} />
+      <Crowd people={people} />
     </>
   );
 }

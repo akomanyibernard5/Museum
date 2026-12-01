@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { avatarStore, type WalkGoal } from '../state/avatar';
 import { galleryStore, inputBlocked } from '../state/gallery';
+import { crowdObstacles } from '../state/crowd';
 import { visitorPose } from '../state/pose';
 import { settingsStore } from '../state/settings';
 import { sound, type Surface } from '../utils/soundscape';
@@ -340,7 +341,7 @@ export function Explorer({ world, arriveFrom, handle }: Props) {
       const step = speed * dt;
       let nx = p.x + move.x * step;
       let nz = p.z + move.y * step;
-      for (const o of w.obstacles) {
+      for (const o of w.obstacles.length ? w.obstacles.concat(crowdObstacles) : crowdObstacles) {
         const ox = nx - o.x;
         const oz = nz - o.z;
         const od = Math.hypot(ox, oz);

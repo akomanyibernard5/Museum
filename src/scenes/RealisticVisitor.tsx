@@ -16,7 +16,7 @@ import type { Gait } from './Visitor';
 
 const BASE = '/models/visitor/';
 const MODEL = `${BASE}visitor.fbx`;
-const CLIPS = `${BASE}animations.json`;
+export const CLIPS = `${BASE}animations.json`;
 const TEXTURES = {
   bodyColor: `${BASE}m014_body_color.jpg`,
   bodyNormal: `${BASE}m014_body_normal.jpg`,
@@ -31,7 +31,7 @@ const RUN_STRIDE = 2.357;
 
 /** The FBX references .tga textures we replace with web formats, so don't try to load them. */
 const ignoreTga = { path: '', setPath() { return this; }, load: () => new THREE.Texture() };
-const configureLoader = (loader: FBXLoader) => {
+export const configureLoader = (loader: FBXLoader) => {
   const manager = new THREE.LoadingManager();
   manager.addHandler(/\.tga$/i, ignoreTga as unknown as THREE.Loader);
   loader.manager = manager;

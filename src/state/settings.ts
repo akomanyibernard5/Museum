@@ -12,6 +12,8 @@ export interface Settings {
   music: boolean; // soft background music
   effects: boolean; // clicks, footsteps, transitions
   timeOfDay: TimeOfDay;
+  /** Show other visitors exploring the museum. */
+  crowd: boolean;
 }
 
 const prefersReducedMotion =
@@ -27,4 +29,5 @@ export const settingsStore = createStore<Settings>({
   music: true,
   effects: true,
   timeOfDay: 'live',
+  crowd: true,
 });

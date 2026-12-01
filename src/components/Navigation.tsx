@@ -50,6 +50,7 @@ export default function Navigation({ current, onLobby, onArtist, onPrefetch, onA
   const lowQuality = useStore(settingsStore, (s) => s.lowQuality);
   const music = useStore(settingsStore, (s) => s.music);
   const timeOfDay = useStore(settingsStore, (s) => s.timeOfDay);
+  const crowd = useStore(settingsStore, (s) => s.crowd);
   const effects = useStore(settingsStore, (s) => s.effects);
 
   const go = (id: string) => {
@@ -114,6 +115,9 @@ export default function Navigation({ current, onLobby, onArtist, onPrefetch, onA
                   options={TIME_OPTIONS}
                 />
               </FormField>
+              <Toggle checked={crowd} onChange={({ detail }) => settingsStore.set({ crowd: detail.checked })}>
+                Other visitors and what they say
+              </Toggle>
               <Toggle checked={music} onChange={({ detail }) => settingsStore.set({ music: detail.checked })} description="Soft ambient music, composed for the museum.">
                 Background music
               </Toggle>

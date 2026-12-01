@@ -1,4 +1,6 @@
 import { Environment, Lightformer, Sparkles, SpotLight } from '@react-three/drei';
+import Crowd from '../../scenes/Crowd';
+import { CHOPIN_CROWD } from '../../data/crowd';
 import { useFrame } from '@react-three/fiber';
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -161,6 +163,7 @@ export default function ChopinRoom({ onReady, onExit }: RoomProps) {
       </Environment>
 
       <Explorer world={world} />
+      <Crowd people={CHOPIN_CROWD} />
     </>
   );
 }

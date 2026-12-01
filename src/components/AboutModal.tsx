@@ -76,7 +76,7 @@ function VisitTab() {
         { label: 'Look closer', value: 'Stand in front of a work, a desk, the piano or the stage and press E' },
         { label: 'Step back', value: 'Escape closes a panel; walk out of a gallery’s door to return to the hall' },
         { label: 'Take a photo', value: 'Press P, or the camera button at the top' },
-        { label: 'Settings', value: 'Volume, music, sound effects, time of day, reduced motion, performance mode' },
+        { label: 'Settings', value: 'Volume, music, sound effects, time of day, other visitors, reduced motion, performance mode' },
       ]}
     />
   );
@@ -89,6 +89,7 @@ function FeaturesTab() {
     ['Sound in 3D', 'Recordings play from the gramophone and the piano with head-related (HRTF) spatial audio: walk away and they fade, turn your head and they move from ear to ear. Footsteps change with the floor; the background music is composed live in the browser.'],
     ['Real materials and light', 'Physically based stone, plaster, timber, parquet, thatch and velvet (Poly Haven scans), reflections from a real museum interior (HDRI), soft shadows, ambient occlusion, bloom and filmic tone mapping.'],
     ['Fifteen walkable rooms', 'A Renaissance gallery, a moonlit salon, an Elizabethan playhouse modelled on the Globe, a Harlem study and more, each with its own walls, floor, light and sound.'],
+    ['Other visitors', 'People exploring alongside you (Microsoft Rocketbox avatars with the same motion capture): they stand in front of the works, turn to the art and to each other, point at what caught their eye and talk with their hands. What they say appears in speech bubbles: small facts and reactions about the works in front of them. You can hide them in the settings.'],
     ['Things to do', 'Make a Cubist composition, play Chopin’s piano, watch scenes from Shakespeare in his words, read poems at a desk, play 1920s blues records.'],
     ['Find your way', 'A live minimap of the hall that works like a touch pad (move the mouse over it to walk), a gallery menu grouped by wing, and a photo mode to keep a picture of your visit.'],
     ['Accessible', 'Everything works with the keyboard; reduced-motion and performance modes; without 3D the museum switches to a 2D gallery mode with all the works.'],
@@ -138,7 +139,7 @@ function CreditsTab() {
       ...ALL_WORKS.filter((c) => c.image).map((c) => ({ what: `${c.title} (${c.date})`, credit: c.credit })),
       ...Object.values(RECORDINGS).map((r) => ({ what: `Recording: ${r.title}`, credit: r.credit })),
       { what: 'Texts by Shakespeare, Hughes, Frost, Voltaire, Chekhov and Dostoevsky', credit: 'Public-domain editions, via Wikisource (editions named at the reading desks).' },
-      { what: 'Visitor model and motion capture', credit: 'Microsoft Rocketbox avatar library. MIT licence.' },
+      { what: 'Visitor and other visitors’ models, motion capture', credit: 'Microsoft Rocketbox avatar library (Male_Adult_08, Female_Adult_01/02/05/06, Male_Adult_03/04). MIT licence.' },
       { what: 'Textures and environment light', credit: 'Poly Haven (stone, plaster, wood, thatch, parquet, concrete, velvet; Museum of Ethnography HDRI). CC0.' },
       { what: 'Background music, sound effects, piano', credit: 'Synthesised live in the browser for this museum.' },
       { what: 'Wall texts', credit: 'Written for this museum.' },

@@ -1,4 +1,6 @@
 import { Environment, Sparkles, Stars } from '@react-three/drei';
+import Crowd from '../../scenes/Crowd';
+import { THEATRE_CROWD } from '../../data/crowd';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
@@ -156,6 +158,7 @@ export default function TheatreRoom({ onReady, onExit }: RoomProps) {
 
       <Environment files="/textures/museum_of_ethnography_1k.hdr" environmentIntensity={0.18} />
       <Explorer world={world} />
+      <Crowd people={THEATRE_CROWD} />
     </>
   );
 }

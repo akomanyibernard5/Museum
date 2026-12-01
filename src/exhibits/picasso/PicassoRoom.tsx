@@ -1,4 +1,6 @@
 import { ContactShadows, Sparkles } from '@react-three/drei';
+import Crowd from '../../scenes/Crowd';
+import { PICASSO_CROWD } from '../../data/crowd';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -120,6 +122,7 @@ export default function PicassoRoom({ onReady, onExit }: RoomProps) {
       <Sparkles count={50} scale={[16, 6, 12]} position={[0, 3.5, -2]} size={3} speed={0.15} color="#c8553d" opacity={0.35} />
 
       <Explorer world={world} />
+      <Crowd people={PICASSO_CROWD} />
     </>
   );
 }

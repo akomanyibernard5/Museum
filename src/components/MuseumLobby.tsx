@@ -10,10 +10,15 @@ import { AimedSpotLight } from '../scenes/sceneHelpers';
 import { PlasterMaterial, useStoneFloor } from '../scenes/surfaces';
 import { avatarStore, walkTo, type LobbyFocus } from '../state/avatar';
 import { useDaylight } from '../state/daylight';
+import Crowd from '../scenes/Crowd';
+import { hallCrowd } from '../data/crowd';
 import { settingsStore } from '../state/settings';
 import { BENCHES, doorX, HALL_HALF, HALL_HEIGHT, OPENING_HEIGHT, OPENING_WIDTH, RECESS_DEPTH, SLOT_SPACING, WALLS } from '../utils/lobbyLayout';
 import { drawDoorGlow, drawEntranceSign, drawGallerySign } from '../utils/proceduralArt';
 import { useStore } from '../utils/store';
+
+/** Other visitors in the hall (each loads on its own, so the hall never waits for them). */
+const HALL_CROWD = hallCrowd();
 
 export type { LobbyFocus };
 
@@ -84,6 +89,7 @@ export default function MuseumLobby({ entering, firstVisit, onSelect, onWalkIn, 
       <Environment files="/textures/museum_of_ethnography_1k.hdr" environmentIntensity={0.45} />
 
       <LobbyExplorer entering={entering} firstVisit={firstVisit} onWalkIn={onWalkIn} onEntered={onEntered} />
+      <Crowd people={HALL_CROWD} />
     </>
   );
 }
